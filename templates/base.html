@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProductCast Scheduler</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1c1f24;--mut:#6b7280;--ac:#d92d20;--bd:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--tx:#e8eaed;--mut:#9aa0a6;--bd:#2d3138}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+nav{display:flex;gap:16px;align-items:center;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--bd)}
+nav b{margin-right:auto}a{color:var(--ac);text-decoration:none}main{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+input,textarea,select{width:100%;padding:8px;margin:4px 0 12px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+button,.btn{background:var(--ac);color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;display:inline-block}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
+.b{padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}.scheduled{background:#2563eb}.publishing{background:#d97706}.success{background:#16a34a}.failed{background:#dc2626}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats div{text-align:center}.stats h2{margin:0}
+img.th{width:100%;height:120px;object-fit:cover;border-radius:6px}.flash{background:#fef3c7;color:#78350f;padding:10px;border-radius:6px;margin-bottom:12px}
+form.inline{display:inline}small,.mut{color:var(--mut)}
+</style></head><body>
+<nav><b>▶ ProductCast Scheduler</b>
+{% if current_user.is_authenticated %}<a href="{{url_for('dashboard')}}">Dashboard</a><a href="{{url_for('projects')}}">Projects</a><a href="{{url_for('schedule_new')}}">Schedule</a><a href="{{url_for('logout')}}">Log out</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{m}}</div>{% endfor %}{% block c %}{% endblock %}</main>
+<script>
+document.querySelectorAll('time[data-l]').forEach(t=>t.textContent=new Date(t.dateTime).toLocaleString());
+document.querySelectorAll('input[name=tz]').forEach(i=>i.form.addEventListener('submit',()=>i.value=new Date().getTimezoneOffset()));
+</script></body></html>

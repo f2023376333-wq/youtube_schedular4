@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h3>{{p.name}}</h3><form method="post">Project name<input name="name" value="{{p.name}}" required>
+Default title<input name="title" value="{{p.title or ''}}" maxlength="100">Description<textarea name="description" rows="3">{{p.description or ''}}</textarea>
+Tags<input name="tags" value="{{p.tags or ''}}"><button>Save details</button></form></div>
+<div class="card"><h3>Product images</h3><div class="grid">{% for i in p.images %}<div><img class="th" src="{{url(i.key)}}">
+<small>{{i.angle}}</small><form method="post" action="{{url_for('delete_media',kind='images',id=i.id)}}"><button class="sec">Remove</button></form></div>{% endfor %}</div>
+<form method="post" action="{{url_for('add_images',id=p.id)}}" enctype="multipart/form-data"><p>Upload multiple angles (front, back, side…)</p>
+<input type="file" name="images" accept="image/*" multiple required><button>Upload images</button></form></div>
+<div class="card"><h3>Videos</h3>
+{% for v in p.videos %}<div style="margin-bottom:12px"><video src="{{url(v.key)}}" controls preload="metadata" style="max-width:360px;display:block"></video>
+{{v.filename}} · <a href="{{url_for('schedule_new',video_id=v.id)}}">Schedule</a>
+<form class="inline" method="post" action="{{url_for('delete_media',kind='videos',id=v.id)}}" onsubmit="return confirm('Delete video?')"><button class="sec">Delete</button></form></div>{% endfor %}
+<form method="post" action="{{url_for('add_video',id=p.id)}}" enctype="multipart/form-data"><p class="mut">Generate your video in any external tool, then upload it here.</p>
+<input type="file" name="video" accept="video/*" required><button>Upload video</button></form></div>
+<form method="post" action="{{url_for('delete_project',id=p.id)}}" onsubmit="return confirm('Delete project and all media?')"><button class="sec">Delete project</button></form>{% endblock %}

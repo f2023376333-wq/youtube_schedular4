@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><b>YouTube:</b>
+{% if current_user.yt_token %}Connected to <b>{{current_user.yt_channel}}</b>
+<form class="inline" method="post" action="{{url_for('yt_disconnect')}}"><button class="sec">Disconnect</button></form>
+{% else %}<a class="btn" href="{{url_for('yt_connect')}}">Connect YouTube account</a>{% endif %}</div>
+<div class="card stats">{% for k,v in counts.items() %}<div><h2>{{v}}</h2><span class="b {{k}}">{{k}}</span></div>{% endfor %}</div>
+<div class="card"><h3>Scheduled posts <a class="btn" style="float:right" href="{{url_for('schedule_new')}}">+ Schedule video</a></h3>
+{% if not posts %}<p class="mut">Nothing yet. Create a project, upload a video, then schedule it.</p>{% else %}
+<table><tr><th>Title</th><th>Publish time</th><th>Status</th><th>Result</th><th></th></tr>
+{% for p in posts %}<tr><td>{{p.title}}<br><small>{{p.privacy}} · {{p.video.project.name}}</small></td>
+<td><time data-l datetime="{{p.publish_at.isoformat()}}Z"></time></td><td><span class="b {{p.status}}">{{p.status}}</span></td>
+<td>{% if p.youtube_url %}<a href="{{p.youtube_url}}" target="_blank">Watch on YouTube</a>{% elif p.error %}<small>{{p.error}}</small>{% endif %}</td>
+<td style="white-space:nowrap">
+<a href="{{url_for('preview',id=p.video_id)}}" target="_blank">Preview</a>
+{% if p.status in ('scheduled','failed') %} · <a href="{{url_for('post_edit',id=p.id)}}">Edit</a>{% endif %}
+{% if p.status=='failed' %}<form class="inline" method="post" action="{{url_for('post_retry',id=p.id)}}"> <button class="sec">Retry</button></form>{% endif %}
+<form class="inline" method="post" action="{{url_for('post_delete',id=p.id)}}" onsubmit="return confirm('Delete this post?')"><button class="sec">Delete</button></form></td></tr>{% endfor %}</table>{% endif %}</div>{% endblock %}

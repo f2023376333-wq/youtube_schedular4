@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h3>{{ 'Edit scheduled post' if post else 'Schedule a video' }}</h3>
+{% if not v %}<p>Upload a video to a <a href="{{url_for('projects')}}">project</a> first.</p>{% else %}
+<form method="post"><input type="hidden" name="tz">
+Video<select name="video_id" {% if post %}disabled{% endif %} onchange="if(!{{'true' if post else 'false'}})location='?video_id='+this.value">
+{% for x in videos %}<option value="{{x.id}}" {{'selected' if x.id==v.id}}>{{x.project.name}} — {{x.filename}}</option>{% endfor %}</select>
+{% if post %}<input type="hidden" name="video_id" value="{{v.id}}">{% endif %}
+Title<input name="title" required maxlength="100" value="{{post.title if post else (v.project.title or v.project.name)}}">
+Description<textarea name="description" rows="5">{{post.description if post else (v.project.description or '')}}</textarea>
+Tags (comma separated)<input name="tags" value="{{post.tags if post else (v.project.tags or '')}}">
+Visibility<select name="privacy">{% for o in ('public','unlisted','private') %}<option {{'selected' if post and post.privacy==o}}>{{o}}</option>{% endfor %}</select>
+Thumbnail<select name="thumb"><option value="">None</option>{% for i in v.project.images %}<option value="{{i.id}}" {{'selected' if post and post.thumb_image_id==i.id}}>{{i.angle or 'Image'}} #{{i.id}}</option>{% endfor %}</select>
+Publish at (your local time)<input type="datetime-local" name="publish_at" id="pa" required>
+<button>{{ 'Save' if post else 'Schedule' }}</button></form>
+<script>{% if post %}const d=new Date("{{post.publish_at.isoformat()}}Z");{% else %}const d=new Date(Date.now()+3600e3);{% endif %}
+document.getElementById('pa').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);</script>{% endif %}</div>{% endblock %}

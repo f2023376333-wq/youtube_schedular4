@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}
+<div class="card" style="max-width:380px;margin:40px auto"><h2>{{ 'Create account' if mode=='register' else 'Log in' }}</h2>
+<form method="post">Email<input type="email" name="email" required>Password<input type="password" name="password" required minlength="8">
+<button>{{ 'Register' if mode=='register' else 'Log in' }}</button></form>
+<p class="mut">{% if mode=='register' %}Have an account? <a href="{{url_for('login_page')}}">Log in</a>{% else %}New here? <a href="{{url_for('register')}}">Register</a>{% endif %}</p></div>{% endblock %}

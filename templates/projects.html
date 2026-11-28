@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h3>New product project</h3><form method="post">
+Project name<input name="name" required>Default video title<input name="title" maxlength="100">
+Description<textarea name="description" rows="3"></textarea>Tags (comma separated)<input name="tags"><button>Create</button></form></div>
+{% for p in projects %}<div class="card"><a href="{{url_for('project',id=p.id)}}"><b>{{p.name}}</b></a>
+<span class="mut"> — {{p.images|length}} images, {{p.videos|length}} videos</span></div>{% endfor %}{% endblock %}
